@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/**
+ * SendTokenSingle - همان ارسال قالبی، این بار با GET.
+ *
+ * فقط وقتی به کار می‌آید که ابزارتان جز GET چیزی ندارد. کلید در نشانی می‌رود
+ * و در لاگ وب‌سرور و هدر Referer می‌ماند. اگر انتخاب دارید، واریانت POST را
+ * بردارید.
+ *
+ * جز خود Node به چیزی وابسته نیست. کپی کنید و در پروژه خودتان اجرا کنید.
+ *
+ *   PAYAM_RESAN_API_KEY=... node dist/v3/send-token-single-get.js
+ */
+
+// docs:start
+type TokenSentMessage = {
+  Id: number;
+  Sender: number;
+  FinalText: string;
+  UserTraceId: null;
+};
+
+type Envelope<T> =
+  | { Success: true; ErrorCode: null; Error: null; Result: T }
+  | { Success: false; ErrorCode: number; Error: string; Result: null };
+
+const apiKey = process.env.PAYAM_RESAN_API_KEY;
+
+if (!apiKey) {
+  console.error('متغیر PAYAM_RESAN_API_KEY تعریف نشده است.');
+  process.exit(1);
+}
+
+const query = new URLSearchParams({
+  ApiKey: apiKey,
+  TemplateKey: 'verifycode',
+  Destination: '9121112222',
+  p1: '123456',
+});
+
+const url = `https://api.sms-webservice.com/api/V3/SendTokenSingle?${query}`;
+
+const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+const response = (await answer.json()) as Envelope<TokenSentMessage[]>;
+
+if (!response.Success) {
+  console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);
+  process.exit(1);
+}
+
+for (const message of response.Result) {
+  console.log(`شناسه ${message.Id}، متن نهایی: ${message.FinalText}`);
+}
+// docs:end

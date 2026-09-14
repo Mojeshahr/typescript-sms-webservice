@@ -1,0 +1,24 @@
+{
+  "name": "typescript-sms-webservice",
+  "version": "0.1.0",
+  "description": "TypeScript examples for the Payam Resan SMS web service",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsc",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mojeshahr/typescript-sms-webservice.git"
+  },
+  "homepage": "https://docs.payam-resan.com"
+}
