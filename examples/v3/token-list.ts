@@ -29,7 +29,7 @@ if (!apiKey) {
   process.exit(1);
 }
 
-const answer = await fetch('https://api.sms-webservice.com/api/V3/TokenList', {
+const answer = await fetch('https://www.payam-resan.com/api/V3/TokenList', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
   body: JSON.stringify({ ApiKey: apiKey }),

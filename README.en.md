@@ -125,6 +125,8 @@ there says nothing about whether your key is valid.
 | [token-list.ts](examples/v3/token-list.ts) | `TokenList` | template list and approval status |
 | [send-token-single.ts](examples/v3/send-token-single.ts) | `SendTokenSingle` | template to one number |
 | [send-token-single-get.ts](examples/v3/send-token-single-get.ts) | `SendTokenSingle` | the same, over `GET` |
+| [send-token-single-concat-param.ts](examples/v3/send-token-single-concat-param.ts) | `SendTokenSingleConcatParam` | Template values in one semicolon-separated `p` string |
+| [send-token-single-concat-param-get.ts](examples/v3/send-token-single-concat-param-get.ts) | `SendTokenSingleConcatParam` | The same, over `GET` |
 | [send-token-multi.ts](examples/v3/send-token-multi.ts) | `SendTokenMulti` | one template, many recipients |
 | [status-by-id.ts](examples/v3/status-by-id.ts) | `StatusById` | delivery status by system id |
 | [status-by-user-trace-id.ts](examples/v3/status-by-user-trace-id.ts) | `StatusByUserTraceId` | delivery status by your own id |

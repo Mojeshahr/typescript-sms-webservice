@@ -126,6 +126,8 @@ error TS18047: 'response.Result' is possibly 'null'.
 | [token-list.ts](examples/v3/token-list.ts) | `TokenList` | فهرست قالب‌ها |
 | [send-token-single.ts](examples/v3/send-token-single.ts) | `SendTokenSingle` | ارسال قالب به یک شماره |
 | [send-token-single-get.ts](examples/v3/send-token-single-get.ts) | `SendTokenSingle` | همان، با `GET` |
+| [send-token-single-concat-param.ts](examples/v3/send-token-single-concat-param.ts) | `SendTokenSingleConcatParam` | مقادیر قالب در رشته `p` با جداکننده نقطه‌ویرگول |
+| [send-token-single-concat-param-get.ts](examples/v3/send-token-single-concat-param-get.ts) | `SendTokenSingleConcatParam` | همان، با `GET` |
 | [send-token-multi.ts](examples/v3/send-token-multi.ts) | `SendTokenMulti` | یک قالب، چند گیرنده |
 | [status-by-id.ts](examples/v3/status-by-id.ts) | `StatusById` | وضعیت با شناسه سامانه |
 | [status-by-user-trace-id.ts](examples/v3/status-by-user-trace-id.ts) | `StatusByUserTraceId` | وضعیت با شناسه خودتان |
