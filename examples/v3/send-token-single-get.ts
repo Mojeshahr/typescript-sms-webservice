@@ -15,7 +15,7 @@
 type TokenSentMessage = {
   Id: number;
   Sender: number;
-  FinalText: string;
+  FinalText: string | null;
   UserTraceId: null;
 };
 
@@ -39,8 +39,16 @@ const query = new URLSearchParams({
 
 const url = `https://www.payam-resan.com/api/V3/SendTokenSingle?${query}`;
 
-const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+const answer = await fetch(url, {
+  headers: { 'source-app': 'fsc-typescript' },
+  signal: AbortSignal.timeout(30_000),
+});
 const response = (await answer.json()) as Envelope<TokenSentMessage[]>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);

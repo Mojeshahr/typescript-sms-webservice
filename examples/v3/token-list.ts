@@ -3,7 +3,7 @@
  * TokenList - فهرست قالب‌های حساب و وضعیت تأیید هر کدام.
  *
  * پیش از اولین ارسال قالبی همین را بگیرید تا کلید قالب و وضعیتش را ببینید.
- * این متد روی سرور آزمایشی پیاده نشده و فقط روی V3 جواب می‌دهد.
+ * روی سرور آزمایشی فهرستی ساختگی برمی‌گردد؛ قالب‌های واقعی را از V3 بگیرید.
  *
  * جز خود Node به چیزی وابسته نیست. کپی کنید و در پروژه خودتان اجرا کنید.
  *
@@ -12,8 +12,8 @@
 
 // docs:start
 type Template = {
-  Key: string;
-  TextTemplate: string;
+  Key: string | null;
+  TextTemplate: string | null;
   VoiceTemplate: string | null;
   Status: number;
 };
@@ -31,12 +31,20 @@ if (!apiKey) {
 
 const answer = await fetch('https://www.payam-resan.com/api/V3/TokenList', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'source-app': 'fsc-typescript',
+  },
   body: JSON.stringify({ ApiKey: apiKey }),
   signal: AbortSignal.timeout(30_000),
 });
 
 const response = (await answer.json()) as Envelope<Template[]>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);

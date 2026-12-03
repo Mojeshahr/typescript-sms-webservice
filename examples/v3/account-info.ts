@@ -13,7 +13,7 @@
 // docs:start
 type AccountInfo = {
   Credit: number;
-  AvailableSenders: number[];
+  AvailableSenders: number[] | null;
 };
 
 // پاکت پاسخ، به‌شکل یک union با تمایزدهنده Success. کل فایده‌اش این است که
@@ -34,12 +34,20 @@ if (!apiKey) {
 
 const answer = await fetch('https://www.payam-resan.com/api/V3/AccountInfo', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'source-app': 'fsc-typescript',
+  },
   body: JSON.stringify({ ApiKey: apiKey }),
   signal: AbortSignal.timeout(30_000),
 });
 
 const response = (await answer.json()) as Envelope<AccountInfo>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);
@@ -48,7 +56,7 @@ if (!response.Success) {
 
 console.log(`اعتبار: ${response.Result.Credit}`);
 
-for (const line of response.Result.AvailableSenders) {
+for (const line of response.Result.AvailableSenders ?? []) {
   console.log(`خط: ${line}`);
 }
 // docs:end

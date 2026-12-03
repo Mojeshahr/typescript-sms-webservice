@@ -2,8 +2,8 @@
 /**
  * GetInbox - پیامک‌هایی که به خطوط حساب رسیده‌اند.
  *
- * سرویس هر پیامک را یک بار تحویل می‌دهد، پس خروجی این متد را همان‌جا ذخیره
- * کنید. فراخوانی بعدی همان‌ها را دوباره نمی‌آورد.
+ * هر فراخوانی GetInbox کل صندوق ورودی را می‌خواند و پیام‌های بازگردانده‌شده را
+ * برای همیشه حذف می‌کند؛ فراخوانی بعدی آن‌ها را دوباره برنمی‌گرداند.
  *
  * جز خود Node به چیزی وابسته نیست. کپی کنید و در پروژه خودتان اجرا کنید.
  *
@@ -13,11 +13,11 @@
 // docs:start
 type InboxMessage = {
   Id: number;
-  Text: string;
+  Text: string | null;
   // نام فیلد فرستنده در خود سرویس Form است، نه From. دنبال From نگردید.
   Form: number;
   To: number;
-  Time: string;
+  Time: string | null;
 };
 
 type Envelope<T> =
@@ -33,12 +33,20 @@ if (!apiKey) {
 
 const answer = await fetch('https://www.payam-resan.com/api/V3/GetInbox', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'source-app': 'fsc-typescript',
+  },
   body: JSON.stringify({ ApiKey: apiKey }),
   signal: AbortSignal.timeout(30_000),
 });
 
 const response = (await answer.json()) as Envelope<InboxMessage[]>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);

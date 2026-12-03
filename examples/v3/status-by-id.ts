@@ -36,12 +36,20 @@ const payload = {
 
 const answer = await fetch('https://www.payam-resan.com/api/V3/StatusById', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'source-app': 'fsc-typescript',
+  },
   body: JSON.stringify(payload),
   signal: AbortSignal.timeout(30_000),
 });
 
 const response = (await answer.json()) as Envelope<StatusItem[]>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);

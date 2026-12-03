@@ -14,7 +14,7 @@
 // docs:start
 type SentMessage = {
   Id: number;
-  UserTraceId: number;
+  UserTraceId: number | null;
 };
 
 type Envelope<T> =
@@ -29,19 +29,34 @@ if (!apiKey || !sender) {
   process.exit(1);
 }
 
+const recipients = [9121112222, 9121113333];
+
+if (recipients.length < 1 || recipients.length > 99) {
+  console.error('تعداد گیرندگان باید بین ۱ تا ۹۹ باشد.');
+  process.exit(1);
+}
+
 const query = new URLSearchParams({
   ApiKey: apiKey,
   Sender: sender,
-  Text: 'کد تأیید شما ۱۲۳۴۵۶ است',
-  Recipients: '9121112222,9121113333',
+  Text: 'سفارش شما ثبت شد.',
+  Recipients: recipients.join(','),
 });
 
 // URLSearchParams دقیقاً یک بار encode می‌کند. اگر متن را خودتان هم پیش از
 // این encodeURIComponent کنید، پیامک با نویسه‌های %D8 به گوشی می‌رسد.
 const url = `https://www.payam-resan.com/api/V3/Send?${query}`;
 
-const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+const answer = await fetch(url, {
+  headers: { 'source-app': 'fsc-typescript' },
+  signal: AbortSignal.timeout(30_000),
+});
 const response = (await answer.json()) as Envelope<SentMessage[]>;
+
+if (!response || typeof response.Success !== 'boolean') {
+  console.error('ساختار پاسخ وب‌سرویس معتبر نیست.');
+  process.exit(1);
+}
 
 if (!response.Success) {
   console.error(`ناموفق. کد ${response.ErrorCode}: ${response.Error}`);
